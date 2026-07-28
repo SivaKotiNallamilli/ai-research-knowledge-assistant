@@ -1,0 +1,29 @@
+package com.siva.aiassistant.util;
+
+import java.util.List;
+
+public class CosineSimilarityUtil {
+
+    public static double calculate(List<Double> v1, List<Double> v2) {
+
+        if (v1.size() != v2.size()) {
+            throw new IllegalArgumentException("Vectors must have same size");
+        }
+
+        double dotProduct = 0.0;
+        double normA = 0.0;
+        double normB = 0.0;
+
+        for (int i = 0; i < v1.size(); i++) {
+
+            dotProduct += v1.get(i) * v2.get(i);
+
+            normA += Math.pow(v1.get(i), 2);
+
+            normB += Math.pow(v2.get(i), 2);
+        }
+
+        return dotProduct /
+                (Math.sqrt(normA) * Math.sqrt(normB));
+    }
+}
